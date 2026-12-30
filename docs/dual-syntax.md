@@ -183,5 +183,3 @@ The optimizer never narrows a scan using just one branch of an `OR` expression. 
 [RedisSql.g4](../src/main/antlr4/io/github/jilstingray/redis/jdbc/parser/RedisSql.g4) defines the grammar. Maven generates the lexer, parser, and visitor under `target` during `generate-sources`. `SqlAstBuilder` converts the parse tree into independent `Ast` records. A `PreparedStatement` reuses the syntax tree and binds parameters on each execution.
 
 `Sql` and `Expressions` validate semantics. `QueryPlanner` selects the access strategy. `Engine` reads data through Lettuce, and `QueryResults` handles grouping, projection, and pagination. Native commands go through `NativeCommand`.
-
-DBeaver and CloudBeaver may split statements or validate SQL before calling JDBC. The project's tests cover the JDBC layer. The host editors and approval workflows have not been verified.

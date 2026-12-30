@@ -4,8 +4,6 @@
 
 [Project home](../README.md) · [SQL and Redis commands](dual-syntax.md)
 
-In DBeaver or CloudBeaver, configure a generic JDBC driver with the bundled `redis-jdbc-0.1.0.jar` and set the driver class to `io.github.jilstingray.redis.jdbc.RedisDriver`. For multiple nodes, enter the full URL so the client preserves the address list. After replacing the driver JAR, reconnect existing data sources.
-
 ## Direct connections
 
 ```text

@@ -2,11 +2,14 @@
 
 [简体中文](README.zh.md) · **English**
 
-Run SQL and native Redis commands on the same JDBC connection. The driver exposes **6 virtual tables** and supports **68 Redis commands**. For example, write a string with `SET` and query its value and remaining lifetime with `SELECT`. No schema setup or data synchronization is required.
+Run SQL and native Redis commands on the same JDBC connection. The driver exposes 6 virtual tables and supports 68 Redis commands. For example, write a string with `SET` and query its value and remaining lifetime with `SELECT`. No schema setup or data synchronization is required.
 
-Version **0.1.0** · Java 17+ · Lettuce 6.5.5.RELEASE · ANTLR 4.13.2 · UTF-8 text only
-
-[Quick start](#quick-start) · [Driver configuration](#driver-configuration) · [SQL syntax](#sql-syntax) · [Redis commands](#redis-commands) · [Execution plans](#execution-plans) · [Limitations](#limitations)
+- [Quick start](#quick-start)
+- [Driver configuration](#driver-configuration)
+- [SQL syntax](#sql-syntax)
+- [Redis commands](#redis-commands)
+- [Execution plans](#execution-plans)
+- [Limitations](#limitations)
 
 ## Quick start
 
@@ -63,14 +66,6 @@ java -cp target/redis-jdbc-0.1.0.jar HelloRedis.java
 ```
 
 Expect `OK`, followed by `Hello Redis / TTL 60`. The remaining lifetime may be slightly shorter. JDBC discovers the driver automatically.
-
-### DBeaver and CloudBeaver
-
-1. Load the bundled JAR in the generic JDBC driver configuration. For CloudBeaver, make the JAR available on the server.
-2. Set the driver class to `io.github.jilstingray.redis.jdbc.RedisDriver`. Use `jdbc:redissql://{host}:{port}/{database}` as the direct connection template. For multiple hosts, enter the full URL.
-3. Set credentials in the driver properties and leave auto-commit enabled. Expand the catalog, such as `db0`, to see the virtual tables. Try `PING` or, in SQL-only mode, `SELECT * FROM redis_keys LIMIT 5;`.
-
-Some clients split or validate statements before calling JDBC. If the editor rejects native commands, try the Java example to test the driver independently.
 
 ## Driver configuration
 
@@ -233,4 +228,6 @@ Routing uses a topology snapshot taken before execution. `node` identifies the s
 mvn -Dredis.port=32768 test
 ```
 
-[Multi-node configuration and tests](docs/connections.md) · [Syntax, result columns, and execution metrics](docs/dual-syntax.md) · [Test sources](src/test/java/io/github/jilstingray/redis/jdbc)
+- [Multi-node configuration and tests](docs/connections.md)
+- [Syntax, result columns, and execution metrics](docs/dual-syntax.md)
+- [Test sources](src/test/java/io/github/jilstingray/redis/jdbc)

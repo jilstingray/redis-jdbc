@@ -2,11 +2,14 @@
 
 **简体中文** · [English](README.md)
 
-在同一个 JDBC 连接中执行 SQL 和 Redis 原生命令。驱动将 Redis 数据映射为 **6 张虚拟表**，支持 **68 条 Redis 命令**。例如，用 `SET` 写入字符串后，可以用 `SELECT` 查询它的值和剩余有效期，无需建表或同步数据。
+在同一个 JDBC 连接中执行 SQL 和 Redis 原生命令。驱动将 Redis 数据映射为 6 张虚拟表，支持 68 条 Redis 命令。例如，用 `SET` 写入字符串后，可以用 `SELECT` 查询它的值和剩余有效期，无需建表或同步数据。
 
-版本 **0.1.0** · Java 17+ · Lettuce 6.5.5.RELEASE · ANTLR 4.13.2 · 仅支持 UTF-8 文本
-
-[快速开始](#快速开始) · [驱动配置](#驱动配置) · [SQL 语法](#sql-语法) · [Redis 命令](#redis-命令) · [执行计划](#执行计划) · [使用限制](#使用限制)
+- [快速开始](#快速开始)
+- [驱动配置](#驱动配置)
+- [SQL 语法](#sql-语法)
+- [Redis 命令](#redis-命令)
+- [执行计划](#执行计划)
+- [使用限制](#使用限制)
 
 ## 快速开始
 
@@ -63,14 +66,6 @@ java -cp target/redis-jdbc-0.1.0.jar HelloRedis.java
 ```
 
 正常情况下先输出 `OK`，再输出 `Hello Redis / TTL 60`，剩余秒数可能略小。JDBC 会自动发现驱动。
-
-### DBeaver 和 CloudBeaver
-
-1. 在通用 JDBC 驱动配置中加载完整 JAR。CloudBeaver 需要在服务端提供该 JAR。
-2. 驱动类填写 `io.github.jilstingray.redis.jdbc.RedisDriver`。单机 URL 模板为 `jdbc:redissql://{host}:{port}/{database}`。多节点连接请使用完整 URL。
-3. 在驱动属性中设置凭据，保持自动提交。连接后展开 `db0` 等目录查看虚拟表。可先执行 `PING`，或在仅 SQL 模式下执行 `SELECT * FROM redis_keys LIMIT 5;`。
-
-客户端可能在调用 JDBC 前拆分或校验语句。若编辑器拒绝原生命令，可用上面的 Java 示例单独验证驱动。
 
 ## 驱动配置
 
@@ -233,4 +228,6 @@ WHERE key_name IN ('order:{42}:state', 'order:{43}:state');
 mvn -Dredis.port=32768 test
 ```
 
-[多节点配置与测试](docs/connections.zh.md) · [语法、结果列与执行统计](docs/dual-syntax.zh.md) · [测试源码](src/test/java/io/github/jilstingray/redis/jdbc)
+- [多节点配置与测试](docs/connections.zh.md)
+- [语法、结果列与执行统计](docs/dual-syntax.zh.md)
+- [测试源码](src/test/java/io/github/jilstingray/redis/jdbc)

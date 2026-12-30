@@ -160,5 +160,3 @@ mode 对应 DIRECT、MASTER_REPLICA、SENTINEL 或 CLUSTER。routing 在直连�
 ## 维护 SQL 方言
 
 [RedisSql.g4](../src/main/antlr4/io/github/jilstingray/redis/jdbc/parser/RedisSql.g4) 定义语法。Maven 的 generate-sources 阶段生成 Lexer、Parser 和 Visitor，生成文件位于 target 下。SqlAstBuilder 将解析树转为独立的 Ast 记录。PreparedStatement 复用语法树，每次执行重新绑定参数。Sql 和 Expressions 负责语义校验，QueryPlanner 选择访问方式，Engine 通过 Lettuce 读取数据，QueryResults 完成分组、投影和分页。原生命令仍走 NativeCommand。
-
-DBeaver 和 CloudBeaver 可能在 JDBC 调用前进行分句或 SQL 检查。本项目的测试覆盖 JDBC 层，未验证宿主编辑器与审批流程。

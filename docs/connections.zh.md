@@ -4,8 +4,6 @@
 
 [项目首页](../README.zh.md) · [SQL 与 Redis 命令](dual-syntax.zh.md)
 
-在 DBeaver 或 CloudBeaver 中选择通用 JDBC 驱动，加载完整的 `redis-jdbc-0.1.0.jar`，驱动类填写 `io.github.jilstingray.redis.jdbc.RedisDriver`。多节点连接使用完整 URL 输入方式，避免客户端把地址列表当成单个主机名。旧数据源更新 JAR 后需要重建连接。
-
 ## 直连
 
 ```text
